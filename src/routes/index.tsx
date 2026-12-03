@@ -13,44 +13,47 @@ const TOOLS = [
     n: "01",
     title: "Chat",
     href: "/studio/chat" as const,
-    body: "A working partner for product questions, copy, and the next concrete step — not a novelty bot.",
+    body: "Ask in English. You get the answer itself — fees, GST, exams, or a plain question.",
   },
   {
     n: "02",
-    title: "MVP studio",
-    href: "/studio/mvp" as const,
-    body: "Turn a messy idea into a named product, a short feature list, a realistic stack, and a two-week plan.",
+    title: "Code",
+    href: "/studio/chat" as const,
+    body: "Ask for a script and get working code you can copy. GST totals, UPI checks, small utilities.",
   },
   {
     n: "03",
-    title: "Portfolio",
-    href: "/studio/portfolio" as const,
-    body: "Write the story of the work so a hiring manager understands it in under a minute.",
+    title: "Images",
+    href: "/studio/chat" as const,
+    body: "Describe the picture. It shows up in the same thread, ready to download.",
   },
-  {
-    n: "04",
-    title: "ATS resume",
-    href: "/studio/resume" as const,
-    body: "Structure a resume for applicant tracking systems and humans. Free, and yours to edit.",
-  },
+];
+
+const EDGE = [
+  { n: "01", t: "Vision", d: "Photograph a homework sheet or a screenshot. BuildGPT reads it and answers in English." },
+  { n: "02", t: "Memory", d: "Save your name, exam, and notes once. Every later chat already knows them." },
+  { n: "03", t: "Share", d: "One tap makes a public read-only link. No ads, no extra account for the reader." },
+  { n: "04", t: "Voice", d: "Speak from the mic. The words land in the composer, then go through the same chat." },
+  { n: "05", t: "Projects", d: "Group threads into folders — one for an exam, one for a client, one for a script." },
+  { n: "06", t: "Code & images", d: "Working code and a picture stay in the same thread as the question." },
 ];
 
 const FAQS = [
   {
     q: "Is BuildGPT actually free?",
-    a: "The core loop is free: chat, MVP briefs, portfolios, and ATS resumes, saved to your account. No paywall on the desk.",
+    a: "Yes. Chat, code, and image generation are free on your account. No paywall on the assistant.",
   },
   {
-    q: "Will it invent jobs or degrees?",
-    a: "No. The studio is instructed not to fabricate employers, schools, or metrics. Missing facts stay missing so you can fill them honestly.",
+    q: "Which language does it use?",
+    a: "English only. It still uses Indian context when that fits — rupees, GST, exams, and cities.",
   },
   {
-    q: "Does my work persist?",
-    a: "Yes. Sign in with Google, X, or email. Chats and documents live on your account and are there when you come back.",
+    q: "How do I sign in?",
+    a: "Create an account with email and a password of at least 8 characters. Your chats stay on that account.",
   },
   {
-    q: "Can I print or copy a resume?",
-    a: "Yes. Print a single-column ATS resume from the studio, or copy it as Markdown to paste anywhere.",
+    q: "Where did the resume and portfolio tools go?",
+    a: "They are gone. BuildGPT is the assistant now: talk, write code, and make images.",
   },
 ];
 
@@ -61,13 +64,14 @@ function Home() {
       <main>
         <section className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.12fr_0.88fr] lg:py-20">
           <div className="stagger-in space-y-6">
-            <Badge>Independent studio · free core tools</Badge>
+            <Badge>Indian ChatGPT · free</Badge>
             <h1 className="font-display text-5xl tracking-tight sm:text-6xl lg:text-7xl">
-              Build the small thing. Tell the story. Pass the screen.
+              Talk. Code. Picture it.
             </h1>
             <p className="max-w-xl text-lg text-muted">
-              BuildGPT is a working studio for MVPs, portfolios, and ATS-ready resumes —
-              with a chat that stays on the job. Founded by Saivignesh Koturi.
+              A free assistant built for India — English answers, working code, and images
+              in one thread. It remembers you, reads photos, and shares a chat without a
+              subscription. Founded by Saivignesh Koturi.
             </p>
             <div className="flex flex-wrap gap-3">
               <Button asChild size="lg">
@@ -81,17 +85,38 @@ function Home() {
               </Button>
             </div>
             <p className="text-sm text-subtle">
-              Sign in with Google, X, or email. Light and dark. Your work stays on your account.
+              Email and password. Light and dark. Your chats stay on your account.
             </p>
           </div>
           <LandingPreview />
         </section>
 
+        <section id="edge" className="border-t border-line bg-card">
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+            <p className="text-xs font-medium tracking-[0.18em] text-muted uppercase">Why it stands out</p>
+            <h2 className="mt-3 max-w-2xl font-display text-4xl tracking-tight sm:text-5xl">
+              More than a chat box.
+            </h2>
+            <p className="mt-4 max-w-xl text-muted">
+              Six things most free assistants skip, and BuildGPT keeps in the same account.
+            </p>
+            <ol className="mt-12 grid gap-px overflow-hidden rounded-xl bg-line sm:grid-cols-2 lg:grid-cols-3">
+              {EDGE.map((item) => (
+                <li key={item.n} className="bg-card p-6">
+                  <p className="font-mono text-xs tabular-nums text-subtle">{item.n}</p>
+                  <h3 className="mt-3 font-display text-2xl tracking-tight">{item.t}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.d}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         <section id="tools" className="border-t border-line">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-            <p className="text-xs font-medium tracking-[0.18em] text-muted uppercase">The desk</p>
+            <p className="text-xs font-medium tracking-[0.18em] text-muted uppercase">The assistant</p>
             <h2 className="mt-3 max-w-2xl font-display text-4xl tracking-tight sm:text-5xl">
-              Four tools. One account. No theatre.
+              One chat. Three ways to use it.
             </h2>
             <ol className="mt-12 divide-y divide-line border-y border-line">
               {TOOLS.map((tool) => (
@@ -120,19 +145,19 @@ function Home() {
           <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-3">
             {[
               {
-                n: "Brief",
-                t: "Dump the raw material.",
-                d: "A half-formed idea, a job description, or a list of projects. The studio does not need it polished.",
+                n: "Ask",
+                t: "Write it the way you speak.",
+                d: "English. A fee question, a GST sum, or a picture you can see.",
               },
               {
-                n: "Draft",
-                t: "Get a serious first pass.",
-                d: "Grok writes a structured brief, a portfolio narrative, or an ATS-shaped resume. You stay in control of every line.",
+                n: "Get",
+                t: "The thing itself.",
+                d: "An answer, a fenced code block, or an image in the thread. Not a lesson about how to do it.",
               },
               {
-                n: "Ship",
-                t: "Edit, save, print, repeat.",
-                d: "Everything lives on your account. Come back tonight or in a month — the desk is still there.",
+                n: "Keep",
+                t: "It stays on your account.",
+                d: "Sign in with email. Come back tonight — the chat is still there.",
               },
             ].map((step) => (
               <div key={step.n} className="space-y-3">
@@ -156,10 +181,10 @@ function Home() {
             </div>
             <ul className="space-y-4 text-muted">
               <li className="border-b border-line pb-4">
-                Chat, MVP briefs, portfolios, and ATS resumes — included.
+                Chat, code, and images — included.
               </li>
               <li className="border-b border-line pb-4">
-                Saved to your account. Print and copy as Markdown.
+                English replies, saved to your account.
               </li>
               <li>No subscription required to use the core loop.</li>
             </ul>
@@ -174,16 +199,21 @@ function Home() {
             </h2>
             <div className="mt-10 max-w-2xl space-y-5 text-lg leading-relaxed text-muted">
               <p>
-                I built BuildGPT because the people who most need a clean brief, a readable
-                portfolio, or a resume that survives a parser are the least served by expensive
-                “AI career” products.
+                I started BuildGPT so students, freelancers, and anyone in India could open one
+                free assistant and get a finished answer in English — a GST total, a small
+                script, or a picture — without another subscription.
               </p>
               <p>
-                The studio is small on purpose. Four tools. Honest copy. A chat that would rather
-                give you a next step than a pep talk. If you are a student, a freelancer, or a
-                founder with two weeks and no team, this desk is for you.
+                It is more than a blank chat now. It remembers your name, exam, and notes. It
+                reads a photo you upload. You can speak instead of type, group chats into
+                projects, and send a read-only link when you want someone else to see the
+                thread.
               </p>
-              <p>— Saivignesh Koturi</p>
+              <p>
+                Money, exams, and cities stay in an Indian frame when that is what you asked
+                about. The reply is the thing itself, not a lesson about how to get it.
+              </p>
+              <p>— Saivignesh Koturi, founder</p>
             </div>
             <Button asChild className="mt-8" variant="outline">
               <Link to="/about">Read about the studio</Link>
@@ -215,10 +245,10 @@ function Home() {
           <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-16 sm:px-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-xl">
               <h2 className="font-display text-4xl tracking-tight sm:text-5xl">
-                Open a desk. Start with one paragraph.
+                Open a chat. Ask the first thing.
               </h2>
               <p className="mt-4 text-muted">
-                Create an account and pick a tool. The first draft is minutes, not a weekend.
+                Start a chat. Ask in the language you already use.
               </p>
             </div>
             <Button asChild size="lg">

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const NAV = [
+  { href: "/#edge", label: "Why it stands out" },
   { href: "/#tools", label: "Tools" },
   { href: "/#method", label: "Method" },
   { href: "/about", label: "About", to: "/about" as const },

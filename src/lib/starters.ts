@@ -1,22 +1,20 @@
-export type ChatStarter = { label: string; text: string };
+export type ChatStarter = { label: string; text: string; mode?: "chat" | "code" | "image" };
 export type FieldStarter = { label: string; body: string; extra?: string };
 
 export const CHAT_STARTERS: ChatStarter[] = [
   {
-    label: "Name a product",
-    text: "I have a rough idea and need a name, a one-line pitch, and a two-week MVP. Idea: a local-first brief tool for solo founders who hate writing specs.",
+    label: "Exam plan",
+    text: "Do not give me a 30-day NEET plan. Tell me how many hours a day and which 3 subjects to focus on.",
   },
   {
-    label: "Portfolio rewrite",
-    text: "Rewrite this project so a hiring manager understands it in 20 seconds. Keep it honest, no buzzwords: I built a waitlist site for a campus marketplace, 180 signups in 10 days, Next.js + Postgres.",
+    label: "GST code",
+    mode: "code",
+    text: "Write a Python function that adds 18% GST to a list of rupee amounts and returns the total rounded to 2 decimals.",
   },
   {
-    label: "Resume pass",
-    text: "Give me an ATS-friendly rewrite of this experience as 4 bullets with verbs and numbers I actually have. Role: product engineer intern, 2025. I shipped a dashboard used by 12 internal teams and cut report time from a day to an hour.",
-  },
-  {
-    label: "Launch plan",
-    text: "Turn this into a 10-day launch plan with daily focus and one risk per day. Product: a free ATS resume builder for students. Constraint: solo, no paid ads, ship a working loop first.",
+    label: "Image",
+    mode: "image",
+    text: "A steel tumbler of chai on a wet Mumbai balcony at dusk, photograph, no text.",
   },
 ];
 

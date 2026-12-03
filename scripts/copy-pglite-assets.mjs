@@ -9,14 +9,20 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const destDir = join(root, ".vercel/output/functions/__server.func/_libs");
 const srcDir = join(root, "node_modules/@electric-sql/pglite/dist");
+const destDirs = [
+  join(root, ".vercel/output/functions/__server.func/_libs"),
+  join(root, ".netlify/functions-internal/_libs"),
+];
 
-if (!existsSync(destDir) || !existsSync(srcDir)) process.exit(0);
+if (!existsSync(srcDir)) process.exit(0);
 
-mkdirSync(destDir, { recursive: true });
-for (const file of readdirSync(srcDir)) {
-  if (!/\.(wasm|data|tar\.gz)$/.test(file)) continue;
-  copyFileSync(join(srcDir, file), join(destDir, file));
-  console.log(`[pglite] copied ${file}`);
+for (const destDir of destDirs) {
+  if (!existsSync(destDir) && !existsSync(dirname(destDir))) continue;
+  if (!existsSync(destDir)) mkdirSync(destDir, { recursive: true });
+  for (const file of readdirSync(srcDir)) {
+    if (!/\.(wasm|data|tar\.gz)$/.test(file)) continue;
+    copyFileSync(join(srcDir, file), join(destDir, file));
+    console.log(`[pglite] copied ${file} → ${destDir}`);
+  }
 }

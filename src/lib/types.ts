@@ -78,6 +78,9 @@ export type ResumeData = {
 export type ConversationRow = {
   id: number;
   title: string;
+  pinned: boolean;
+  projectId: number | null;
+  shareToken: string | null;
   createdAt: string;
   updatedAt: string;
 };

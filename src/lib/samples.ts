@@ -13,7 +13,7 @@ export const SAMPLE_MVP = {
   name: "Harbor",
   tagline: "Write the brief before the backlog exists.",
   problem: "Solo founders lose days turning a messy idea into a plan someone can build.",
-  ship: "A two-week local-first editor: name, features, stack, and a day-by-day plan.",
+  ship: "A local-first editor: name the product, write the brief, export Markdown.",
 };
 
 export const SAMPLE_PORTFOLIO = {
@@ -24,7 +24,7 @@ export const SAMPLE_PORTFOLIO = {
 };
 
 export const SAMPLE_CHAT = {
-  user: "Name this, then give me a two-week plan. Campus waitlist, no payments in v1.",
+  user: "Name this campus waitlist. No payments in v1.",
   assistant:
-    "Call it Lamp. Ten days: landing, email capture, one admin list, and a weekly digest. Do not add a feed.",
+    "Lamp — a campus-only waitlist. Students join from one form. You get an email list. No feed, no payments.",
 };

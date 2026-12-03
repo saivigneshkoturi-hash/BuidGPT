@@ -35,8 +35,6 @@ export function mvpToMarkdown(data: MvpData): string {
   const features = data.features
     .map((f) => `- **${f.title}** — ${f.detail}`)
     .join("\n");
-  const plan = data.plan.map((p) => `- ${p.day}: ${p.focus}`).join("\n");
-  const risks = data.risks.map((r) => `- ${r}`).join("\n");
   return [
     `# ${data.name}`,
     data.tagline,
@@ -58,12 +56,6 @@ export function mvpToMarkdown(data: MvpData): string {
     "",
     "## Stack",
     data.stack.map((s) => `- ${s}`).join("\n"),
-    "",
-    "## Plan",
-    plan,
-    "",
-    "## Risks",
-    risks,
     "",
     "## Pitch",
     data.pitch,

@@ -8,7 +8,7 @@ export function SiteFooter() {
         <div className="space-y-3">
           <Wordmark />
           <p className="max-w-sm text-sm text-muted">
-            Independent studio product for MVPs, portfolios, and ATS-ready resumes.
+            A free Indian assistant for chat, code, and images.
             Founded by Saivignesh Koturi.
           </p>
         </div>
@@ -20,7 +20,7 @@ export function SiteFooter() {
             Sign in
           </Link>
           <Link to="/studio" className="hover:text-fg">
-            Studio
+            Chat
           </Link>
           <a href="/#faq" className="hover:text-fg">
             FAQ

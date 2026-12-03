@@ -1,5 +1,5 @@
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   GROK_PROVIDERS,
   authClient,
@@ -29,6 +29,17 @@ function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [social, setSocial] = useState(false);
+
+  useEffect(() => {
+    const host = window.location.hostname;
+    setSocial(
+      host === "localhost" ||
+        host === "127.0.0.1" ||
+        host.endsWith(".grok.me") ||
+        host.endsWith(".grok-sandbox.com"),
+    );
+  }, []);
 
   if (!isPending && user) {
     return <Navigate to="/studio" />;
@@ -49,7 +60,18 @@ function LoginPage() {
           : await authClient.signIn.email({ email, password });
       const session = await authClient.getSession();
       if (result.error && !session.data?.user) {
-        throw new Error(result.error.message ?? "Could not sign in.");
+        const raw = result.error.message ?? "Could not sign in.";
+        if (/invalid origin|unable to get session|csrf/i.test(raw)) {
+          throw new Error(
+            "Sign-in is blocked for this site URL. In Netlify, set BETTER_AUTH_URL to this site’s https://…netlify.app address and redeploy.",
+          );
+        }
+        if (/connect|database|econn|ssl|password/i.test(raw) && /fail|error|denied/i.test(raw)) {
+          throw new Error(
+            "The database is not connected. Add DATABASE_URL in Netlify environment variables and redeploy.",
+          );
+        }
+        throw new Error(raw);
       }
       window.location.href = "/studio";
     } catch (err) {
@@ -67,11 +89,11 @@ function LoginPage() {
             {mode === "signup" ? "Create account" : "Welcome back"}
           </p>
           <h1 className="font-display text-4xl tracking-tight sm:text-5xl">
-            {mode === "signup" ? "Open a studio desk." : "Pick up where you left off."}
+            {mode === "signup" ? "Open your chat." : "Pick up the thread."}
           </h1>
           <p className="text-muted">
-            One account keeps your chats, MVP briefs, portfolios, and resumes — free, and ready
-            whenever you come back. Founded by Saivignesh Koturi.
+            One email account keeps your chats. Ask in English, write code, or make
+            an image. Founded by Saivignesh Koturi.
           </p>
         </div>
 
@@ -82,24 +104,28 @@ function LoginPage() {
             <p className="text-sm text-muted">Checking your session…</p>
           ) : (
             <div className="space-y-5">
-              <div className="grid gap-2">
-                {GROK_PROVIDERS.map((p) => (
-                  <Button
-                    key={p.providerId}
-                    type="button"
-                    variant="outline"
-                    className="w-full"
-                    onClick={() => signIn(p.providerId, { callbackURL: "/studio" })}
-                  >
-                    Continue with {p.label}
-                  </Button>
-                ))}
-              </div>
-              <div className="flex items-center gap-3">
-                <Separator className="flex-1" />
-                <span className="text-xs tracking-wide text-subtle uppercase">or email</span>
-                <Separator className="flex-1" />
-              </div>
+              {social ? (
+                <>
+                  <div className="grid gap-2">
+                    {GROK_PROVIDERS.map((p) => (
+                      <Button
+                        key={p.providerId}
+                        type="button"
+                        variant="outline"
+                        className="w-full"
+                        onClick={() => signIn(p.providerId, { callbackURL: "/studio" })}
+                      >
+                        Continue with {p.label}
+                      </Button>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Separator className="flex-1" />
+                    <span className="text-xs tracking-wide text-subtle uppercase">or email</span>
+                    <Separator className="flex-1" />
+                  </div>
+                </>
+              ) : null}
               <form className="space-y-3" onSubmit={onSubmit}>
                 {mode === "signup" ? (
                   <div className="space-y-1.5">

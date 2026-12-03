@@ -5,12 +5,12 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
+import { BrandIntro } from "@/components/brand-intro";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { Providers } from "@/components/providers";
 import { fetchSessionUser } from "@/lib/session";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "BuildGPT";
 const THEME_BOOT = `(function(){try{var t=localStorage.getItem("buildgpt-theme");var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){document.documentElement.classList.add("dark");}})();`;
 
 export const Route = createRootRoute({
@@ -19,16 +19,22 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: APP_NAME },
+      { title: "BuildGPT — free Indian AI chat, code and images" },
       {
         name: "description",
         content:
-          "BuildGPT is a free studio for small MVPs, portfolios, chat, and ATS-ready resumes. Founded by Saivignesh Koturi.",
+          "Free assistant for India. Chat in English, get working code, and generate images. Founded by Saivignesh Koturi.",
       },
+      { property: "og:title", content: "BuildGPT — free Indian AI chat, code and images" },
+      {
+        property: "og:description",
+        content: "Chat, write code, and make images in one free thread.",
+      },
+      { property: "og:url", content: "https://buildgpt-lvsx.netlify.app/" },
       { name: "theme-color", content: "#0b0c0e" },
     ],
     links: [
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", type: "image/png", href: "/brand/buildgpt-logo.png" },
       { rel: "stylesheet", href: appCss },
       {
         rel: "stylesheet",
@@ -50,6 +56,7 @@ function RootDocument() {
       <body className="min-h-screen bg-bg text-fg">
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
         <PreviewHostBridge />
+        <BrandIntro />
         <AuthProvider>
           <Providers>
             <Outlet />

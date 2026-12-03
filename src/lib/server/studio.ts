@@ -42,11 +42,12 @@ export const getDashboard = createServerFn({ method: "GET" })
     const chats = await sql<{
       id: number;
       title: string;
+      pinned: boolean;
       created_at: string | Date;
       updated_at: string | Date;
     }>`
-      select id, title, created_at, updated_at from conversations
-      where user_id = ${userId} order by updated_at desc limit 4
+      select id, title, pinned, created_at, updated_at from conversations
+      where user_id = ${userId} order by pinned desc, updated_at desc limit 4
     `;
     const mvps = await sql<Row>`
       select id, name, idea, data, created_at, updated_at from mvps
@@ -72,6 +73,9 @@ export const getDashboard = createServerFn({ method: "GET" })
         (c): ConversationRow => ({
           id: c.id,
           title: c.title,
+          pinned: Boolean(c.pinned),
+          projectId: null,
+          shareToken: null,
           createdAt: toIso(c.created_at),
           updatedAt: toIso(c.updated_at),
         }),
@@ -198,11 +202,10 @@ Return ONLY JSON with this shape:
   "positioning": string,
   "features": [{"title": string, "detail": string}],
   "stack": string[],
-  "plan": [{"day": string, "focus": string}],
-  "risks": string[],
   "pitch": string
 }
-Design a small, shippable MVP (days, not months). Features: 4-6. Plan: 7-14 days. Stack: boring and realistic.`,
+Write the product itself — name, one-line pitch, what it is, who it is for, the features it has, the stack it runs on, and a short pitch they can paste.
+Do not include a roadmap, day plan, build sequence, or guidelines. Features: 4-6. Stack: boring and real.`,
       messages: [
         {
           role: "user",
@@ -214,6 +217,8 @@ Design a small, shippable MVP (days, not months). Features: 4-6. Plan: 7-14 days
     if (!result.ok) return result;
     const parsed = parseMvpData(JSON.stringify(parseJsonObject(result.text) ?? {}));
     if (!parsed) return { ok: false as const, error: "Could not parse the MVP brief. Try again." };
+    parsed.plan = [];
+    parsed.risks = [];
     const sql = await getSql();
     const name = parsed.name?.trim() || "Untitled MVP";
     await sql`
@@ -331,7 +336,8 @@ Return ONLY JSON:
   "experience": [{"role": string, "org": string, "period": string, "detail": string}],
   "contact": {"email": string, "website": string, "note": string}
 }
-Write a sharp, specific portfolio. Do not invent employers, schools, or metrics. If a project is vague, write the strongest honest version of it.`,
+Write the finished portfolio page. Not advice, not a structure, not a template. The actual copy a hiring manager reads.
+Do not invent employers, schools, or metrics. If a project is thin, write the strongest honest version of it.`,
       messages: [
         {
           role: "user",
@@ -475,8 +481,9 @@ Return ONLY JSON:
     "suggestions": string[]
   }
 }
-Write an ATS-friendly resume: standard section names, no tables, no columns, no icons, strong verbs, measurable bullets when the user supplied numbers.
-Never invent employers, dates, degrees, or metrics. Score ats.score 0-100 honestly against a typical software/product screen.
+Write the finished ATS resume, not tips on how to write one. Standard section names, no tables, no columns, no icons, strong verbs, numbers only when the user supplied them.
+Never invent employers, dates, degrees, or metrics. ats.issues and ats.suggestions are missing facts on THIS resume only — never writing advice.
+Score ats.score 0-100 honestly against a typical software/product screen.
 Target role: ${data.targetRole || "general professional"}.`,
       messages: [{ role: "user", content: `Source material:\n${data.source}` }],
       maxTokens: 2500,

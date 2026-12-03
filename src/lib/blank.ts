@@ -9,7 +9,7 @@ export const BLANK_MVP: MvpData = {
   positioning: "",
   features: [{ title: "", detail: "" }],
   stack: [],
-  plan: [{ day: "Day 1", focus: "" }],
+  plan: [],
   risks: [],
   pitch: "",
 };

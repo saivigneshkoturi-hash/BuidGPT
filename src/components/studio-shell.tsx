@@ -1,23 +1,12 @@
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
-import {
-  BriefcaseBusiness,
-  CircleUser,
-  FileText,
-  LayoutDashboard,
-  MessageSquare,
-  Rocket,
-} from "lucide-react";
+import { CircleUser, MessageSquare } from "lucide-react";
 import { AuthMenu } from "@/components/auth-menu";
 import { Wordmark } from "@/components/mark";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const ITEMS = [
-  { to: "/studio", label: "Overview", icon: LayoutDashboard, exact: true },
   { to: "/studio/chat", label: "Chat", icon: MessageSquare, exact: false },
-  { to: "/studio/mvp", label: "MVP", icon: Rocket, exact: false },
-  { to: "/studio/portfolio", label: "Portfolio", icon: BriefcaseBusiness, exact: false },
-  { to: "/studio/resume", label: "Resume", icon: FileText, exact: false },
 ] as const;
 
 function isActive(pathname: string, to: string, exact: boolean) {
@@ -28,6 +17,7 @@ function isActive(pathname: string, to: string, exact: boolean) {
 export function StudioShell() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const accountActive = pathname.startsWith("/studio/account");
+  const isThread = /^\/studio\/chat\/.+/.test(pathname);
 
   return (
     <div className="min-h-screen bg-bg text-fg">
@@ -79,20 +69,26 @@ export function StudioShell() {
             <Wordmark />
           </Link>
           <p className="hidden font-display text-lg tracking-tight text-muted md:block">
-            Studio
+            Chat
           </p>
           <div className="ml-auto flex items-center gap-1">
             <ThemeToggle />
             <AuthMenu />
           </div>
         </header>
-        <main className="px-4 py-6 pb-24 sm:px-6 md:pb-10">
+        <main
+          className={
+            isThread
+              ? "h-[calc(100dvh-4rem-4rem)] overflow-hidden md:h-[calc(100dvh-4rem)]"
+              : "px-4 py-6 pb-24 sm:px-6 md:pb-10"
+          }
+        >
           <Outlet />
         </main>
       </div>
 
       <nav className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card md:hidden">
-        <div className="grid grid-cols-5">
+        <div className="grid grid-cols-2">
           {ITEMS.map((item) => {
             const active = isActive(pathname, item.to, item.exact);
             const Icon = item.icon;
@@ -110,6 +106,16 @@ export function StudioShell() {
               </Link>
             );
           })}
+          <Link
+            to="/studio/account"
+            className={cn(
+              "flex h-16 flex-col items-center justify-center gap-1 text-[0.65rem] font-medium",
+              accountActive ? "text-fg" : "text-subtle",
+            )}
+          >
+            <CircleUser className="size-4" />
+            Account
+          </Link>
         </div>
       </nav>
     </div>

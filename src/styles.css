@@ -150,6 +150,11 @@ p {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  .intro-screen,
+  .brand-intro {
+    animation-duration: 1.6s !important;
+  }
 }
 
 .font-display {
@@ -158,6 +163,51 @@ p {
 
 .hairline {
   box-shadow: var(--elev-border);
+}
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  pointer-events: none;
+  animation: intro-leave 1.6s ease forwards;
+}
+
+@keyframes intro-leave {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+  78% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes brand-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.brand-intro {
+  animation: brand-in 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes rise-in {

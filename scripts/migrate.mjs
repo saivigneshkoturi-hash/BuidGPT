@@ -18,7 +18,7 @@ import { dirname, join } from "node:path";
 import pg from "pg";
 import { pendingMigrations } from "./migration-plan.mjs";
 
-const databaseUrl = process.env.DATABASE_URL;
+const databaseUrl = process.env.DATABASE_URL || process.env.NETLIFY_DB_URL;
 if (!databaseUrl) {
   console.log(
     "[migrate] DATABASE_URL not set — skipping (the PGLite fallback migrates itself).",
@@ -42,7 +42,15 @@ async function main() {
     return;
   }
 
-  const pool = new pg.Pool({ connectionString: databaseUrl, max: 1 });
+  const pool = new pg.Pool({
+    connectionString: databaseUrl,
+    max: 1,
+    // Neon requires TLS. node-pg does not always honor sslmode in the URL.
+    ssl:
+      process.env.NETLIFY || /sslmode=require/i.test(databaseUrl)
+        ? { rejectUnauthorized: false }
+        : undefined,
+  });
   const client = await pool.connect();
   try {
     await client.query(
